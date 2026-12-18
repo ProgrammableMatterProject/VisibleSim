@@ -20,7 +20,7 @@ APPDIR = ../../applicationsBin/$(current_dir)
 # You will find instructions below on how to edit the Makefile to fit your needs.
 #
 # SRCS contains all the sources of your codeBlocks
-SRCS = myBridgeApp.cpp myBridgeAppCode.cpp
+SRCS = myBridgeApp.cpp myBridgeAppCode.cpp mypolygon.cpp vector2d.cpp
 #
 # OUT is the output binary, where APPDIR is its enclosing directory
 OUT = $(APPDIR)/myBridgeApp
@@ -52,7 +52,7 @@ ifeq ($(GLOBAL_LIBS), )
 ifeq ($(OS),Darwin)
 LIBS = -L./ -L../../simulatorCore/lib -L/usr/local/lib -lGLEW -lglut -framework GLUT -framework OpenGL -L/usr/X11/lib /usr/local/lib/libglut.dylib /usr/local/lib/libmuparser.dylib $(MODULELIB)
 else
-LIBS = -L./ -L../../simulatorCore/lib -L/usr/local/lib -L/opt/local/lib -L/usr/X11/lib -lglut -lGL -lGLU -lGLEW -lpthread -lm -ldl -lmuparser $(MODULELIB)
+LIBS = -L./ -L../../simulatorCore/lib -L/usr/local/lib -L/opt/local/lib -L/usr/X11/lib $(MODULELIB) -lglut -lGL -lGLU -lGLEW -lpthread -lm -ldl -lmuparser
 endif				#OS
 else
 LIBS = $(GLOBAL_LIBS) -L../../simulatorCore/lib
@@ -91,6 +91,7 @@ autoinstall: $(OUT)
 $(APPDIR)/$(OUT): $(OUT)
 
 $(OUT): $(SIMULATORLIB) $(OBJS)
+	@mkdir -p $(@D)
 	$(CC) -o $(OUT) $(OBJS) $(LIBS)
 
 ifneq ($(MAKECMDGOALS),clean)

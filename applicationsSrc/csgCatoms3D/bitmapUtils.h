@@ -1,7 +1,7 @@
 #ifndef BITMAPUTILS_H_
 #define BITMAPUTILS_H_
 #include <vector>
-#include "grid/cell3DPosition.h"
+#include "math/cell3DPosition.h"
 
 class BitmapUtils
 {
