@@ -87,6 +87,7 @@ autoinstall: $(OUT)
 $(APPDIR)/$(OUT): $(OUT)
 
 $(OUT): $(SIMULATORLIB) $(OBJS)
+	@mkdir -p $(@D)
 	$(CC) -o $(OUT) $(OBJS) $(LIBS)
 
 ifneq ($(MAKECMDGOALS),clean)

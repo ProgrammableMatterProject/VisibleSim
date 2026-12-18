@@ -20,7 +20,7 @@ APPDIR = ../../applicationsBin/$(current_dir)
 # You will find instructions below on how to edit the Makefile to fit your needs.
 #
 # SRCS contains all the sources of your codeBlocks
-SRCS = myBridgeApp.cpp myBridgeAppCode.cpp
+SRCS = myBridgeApp.cpp myBridgeAppCode.cpp mypolygon.cpp vector2d.cpp
 #
 # OUT is the output binary, where APPDIR is its enclosing directory
 OUT = $(APPDIR)/myBridgeApp
@@ -91,6 +91,7 @@ autoinstall: $(OUT)
 $(APPDIR)/$(OUT): $(OUT)
 
 $(OUT): $(SIMULATORLIB) $(OBJS)
+	@mkdir -p $(@D)
 	$(CC) -o $(OUT) $(OBJS) $(LIBS)
 
 ifneq ($(MAKECMDGOALS),clean)

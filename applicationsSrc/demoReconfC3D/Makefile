@@ -15,15 +15,15 @@ APPDIR = ../../applicationsBin/$(current_dir)
 # You will find instructions below on how to edit the Makefile to fit your needs.
 #
 # SRCS contains all the sources of your codeBlocks
-SRCS =  demoMotionsC3D.cpp demoMotionsC3DCode.cpp
+SRCS =  demoReconfC3D.cpp demoReconfC3DCode.cpp
 #
 # OUT is the output binary, where APPDIR is its enclosing directory
-OUT = $(APPDIR)/demoMotionsC3D
+OUT = $(APPDIR)/demoReconfC3D
 #
 # MODULELIB is the library for your target module type: -lsim<module_name>
 MODULELIB = -lsimCatoms3D
 # TESTS contains the commands that will be executed when `make test` is called
-TESTS = ../../utilities/blockCodeTest.sh demoMotionsC3D $(OUT)
+TESTS = ../../utilities/blockCodeTest.sh demoReconfC3D $(OUT)
 #
 # End of Makefile section requiring input by user
 #####################################################################
@@ -83,6 +83,7 @@ autoinstall: $(OUT)
 $(APPDIR)/$(OUT): $(OUT)
 
 $(OUT): $(SIMULATORLIB) $(OBJS)
+	@mkdir -p $(@D)
 	$(CC) -o $(OUT) $(OBJS) $(LIBS)
 
 ifneq ($(MAKECMDGOALS),clean)
